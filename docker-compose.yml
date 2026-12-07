@@ -1,0 +1,13 @@
+services:
+  mafia:
+    build: .
+    image: mafia-game:latest
+    # Keys and provider selection come from .env, which is never baked into the image.
+    env_file:
+      - .env
+    # Player count, e.g. `docker compose run --rm mafia 8`.
+    command: ["7"]
+    # Keeps console output readable and Ctrl-C behaving like a local run.
+    tty: true
+    stdin_open: true
+    init: true
